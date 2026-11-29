@@ -1,0 +1,8 @@
+{
+  "supabase_url": "https://PROJECTID.supabase.co",
+  "supabase_key": "sb_publishable_XXXX",
+  "device_key": "GANTI_KUNCI_ALAT",
+  "interval_heartbeat_detik": 5,
+  "interval_perintah_detik": 1.5,
+  "batas_usang_detik": 15
+}

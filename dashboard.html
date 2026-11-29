@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SortLab · Penyortir Warna IoT</title>
+<style>
+:root{color-scheme:dark;--bg:#070a14;--tx:#eef1fb;--mut:#8b93b1;--gl:rgba(255,255,255,.045);--bd:rgba(255,255,255,.09);--r:#ff4d6d;--b:#38bdf8;--l:#a78bfa;--ok:#34d399;--bad:#fb7185;--ac:linear-gradient(135deg,#38bdf8,#a78bfa 55%,#f472b6)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 10% -10%,#1b2a5c55,transparent),radial-gradient(800px 500px at 100% 0,#5b21b655,transparent),var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;min-height:100vh;padding:20px}
+.w{max-width:1040px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:12px}.orb{width:44px;height:44px;border-radius:14px;background:var(--ac);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px #a78bfa66}
+h1{font-size:22px;font-weight:700;letter-spacing:-.3px}h1 span{background:var(--ac);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13px}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--gl);border:1px solid var(--bd);font-size:13px;backdrop-filter:blur(14px)}
+.pd{width:9px;height:9px;border-radius:50%;background:var(--bad)}.pill.on .pd{background:var(--ok);animation:pu 1.6s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 #34d39988}100%{box-shadow:0 0 0 10px #34d39900}}
+.card{background:var(--gl);border:1px solid var(--bd);border-radius:20px;padding:18px;backdrop-filter:blur(16px)}
+.card h2{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:12px}
+.g{display:grid;gap:14px;margin-bottom:14px}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
+@media(min-width:760px){.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1.5fr}}
+.st{position:relative;overflow:hidden}.st:after{content:"";position:absolute;right:-30px;top:-30px;width:100px;height:100px;border-radius:50%;background:var(--c);opacity:.22;filter:blur(24px)}
+.st small{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:7px}.st i{width:9px;height:9px;border-radius:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.st b{display:block;font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin-top:6px}
+.belt{position:relative;height:84px;border-radius:14px;background:#0d1226;border:1px solid var(--bd);overflow:hidden}
+.tr{position:absolute;left:0;right:0;top:26px;height:34px;background:repeating-linear-gradient(90deg,#1c2342 0 14px,#141a33 14px 28px)}
+.run .tr{animation:mv .7s linear infinite}@keyframes mv{to{background-position:28px 0}}
+.stn{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(transparent,#a78bfa,transparent)}
+.stn em{position:absolute;top:4px;left:6px;font:600 10px/1 system-ui;color:var(--mut);white-space:nowrap;font-style:normal;letter-spacing:.8px}
+.it{position:absolute;top:30px;width:26px;height:26px;border-radius:7px;background:var(--c);box-shadow:0 0 18px var(--c);left:-30px;animation:sl 5.5s linear forwards}
+@keyframes sl{to{left:calc(100% + 10px)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:600 14px system-ui;padding:11px 22px;border-radius:12px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);border-color:#ffffff44}
+.go{background:linear-gradient(135deg,#10b981,#34d399);border:0;color:#042f2e;box-shadow:0 8px 24px #34d39944}.no{background:linear-gradient(135deg,#f43f5e,#fb7185);border:0;color:#fff;box-shadow:0 8px 24px #fb718544}
+svg text{fill:var(--mut);font:10px system-ui}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mut);font-weight:500;text-align:left;padding:6px;font-size:12px}td{padding:7px 6px;border-top:1px solid var(--bd)}
+.tg{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;color:#0b0f1a;background:var(--c)}
+.mode{font-size:12px;color:var(--mut);margin-bottom:14px}.mode b{color:var(--l)}
+details{margin-top:10px;font-size:13px;color:var(--mut)}input{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--bd);background:#0d1226;color:var(--tx);font:inherit}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:#1b2142;border:1px solid var(--bd);padding:11px 20px;border-radius:12px;opacity:0;transition:.35s;font-size:14px;z-index:9}#toast.s{transform:translate(-50%,0);opacity:1}
+</style></head><body><div class="w">
+<header><div class="logo"><div class="orb">&#9881;</div><div><h1>Sort<span>Lab</span></h1><div class="sub">Penyortir warna conveyor · ESP32 + Supabase</div></div></div>
+<div class="pill" id="pill"><span class="pd"></span><span id="pt">memuat</span></div></header>
+<div id="net" style="display:none;background:#4c0519;border:1px solid #fb7185;color:#fecdd3;padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:14px"></div>
+<div class="mode" id="mode"></div>
+<div class="g g4">
+<div class="card st" style="--c:var(--r)"><small><i></i>Merah</small><b id="nr">0</b></div>
+<div class="card st" style="--c:var(--b)"><small><i></i>Biru</small><b id="nb">0</b></div>
+<div class="card st" style="--c:var(--l)"><small><i></i>Lain</small><b id="nl">0</b></div>
+<div class="card st" style="--c:#fbbf24"><small><i></i>Total sortir</small><b id="nt">0</b></div></div>
+<div class="card" style="margin-bottom:14px"><h2>Simulasi alur sortir</h2>
+<div class="belt" id="belt"><div class="tr"></div>
+<div class="stn" style="left:22%"><em>INPUT BENDA</em></div><div class="stn" style="left:48%"><em>TCS34725</em></div><div class="stn" style="left:78%"><em>SERVO BIRU</em></div></div>
+<p style="font-size:13px;color:var(--mut)">Start mengaktifkan deteksi otomatis. Letakkan satu benda tepat di bawah TCS34725; conveyor hanya bergerak setelah warna merah atau biru dikenali.</p><div class="btns"><button class="go" onclick="kirim('start')">&#9654; Start</button><button class="no" onclick="kirim('stop')">&#9632; Stop</button><button onclick="kirim('servo_tes')">Tes servo</button></div></div>
+<div class="card" style="margin-bottom:14px"><h2>Kata alat</h2><div id="say" style="font-size:17px"></div><div id="age" style="color:var(--mut);font-size:13px;margin-top:4px"></div></div>
+<div class="g g2">
+<div class="card"><h2>Komposisi warna</h2><svg viewBox="0 0 140 140" width="100%" height="170"><g transform="rotate(-90 70 70)" id="dn"></g><text x="70" y="68" text-anchor="middle" style="font-size:24px;font-weight:700;fill:#eef1fb" id="dt">0</text><text x="70" y="84" text-anchor="middle">benda</text></svg>
+<div class="lg"><span><i style="background:var(--r)"></i>merah</span><span><i style="background:var(--b)"></i>biru</span><span><i style="background:var(--l)"></i>lain</span></div></div>
+<div class="card"><h2>Sortir per menit (15 menit terakhir)</h2><svg viewBox="0 0 320 130" width="100%" id="ch"></svg></div></div>
+<div class="g g2" style="grid-template-columns:1fr">
+<div class="card"><h2>Riwayat sortir</h2><table id="log"></table></div>
+<div class="card"><h2>Status perintah ke alat</h2><table id="per"></table></div></div>
+<details><summary>Pengaturan Supabase</summary><input id="u" placeholder="https://PROJECTID.supabase.co"><input id="k" placeholder="publishable key (sb_publishable_...) atau anon key">
+<div class="btns"><button onclick="simpan()">Pakai data asli</button><button onclick="localStorage.removeItem('cfg');location.reload()">Mode simulasi</button></div></details>
+</div><div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i),cfg=JSON.parse(localStorage.getItem('cfg')||'{}'),demo=!cfg.url;
+const sim={all:[],per:[],jalan:false,id:1},C={merah:'#ff4d6d',biru:'#38bdf8',lain:'#a78bfa'};let lastId=null,sh={};
+const wkt=t=>new Date(t).toLocaleTimeString('id-ID');
+function toast(m){const t=$('toast');t.textContent=m;t.className='s';clearTimeout(t.h);t.h=setTimeout(()=>t.className='',2600)}
+function simpan(){localStorage.setItem('cfg',JSON.stringify({url:$('u').value.trim().replace(/\/$/,''),key:$('k').value.trim()}));location.reload()}
+async function api(p,o={}){const r=await fetch(cfg.url+'/rest/v1/'+p,{...o,headers:{apikey:cfg.key,...(cfg.key.startsWith('sb_')?{}:{Authorization:'Bearer '+cfg.key}),'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()}
+async function ambil(){
+ if(demo){return{log:sim.all.slice(0,200),st:{last_seen:Date.now(),conveyor_jalan:sim.jalan},per:sim.per.slice(0,5)}}
+ const[log,st,per,hit]=await Promise.all([api('sortir_log?order=id.desc&limit=200'),api('status_alat?id=eq.1'),api('perintah?order=id.desc&limit=5'),api('v_hitungan')]);return{log,st:st[0],per,hit}}
+async function kirim(a){
+ if(demo){const p={id:sim.id++,dibuat_pada:Date.now(),aksi:a,status:'menunggu'};sim.per.unshift(p);
+  setTimeout(()=>{p.status='selesai';if(a==='start')sim.jalan=true;if(a==='stop')sim.jalan=false;muat()},1400);toast('Perintah '+a+' terkirim');return muat()}
+ try{await api('perintah',{method:'POST',body:JSON.stringify({aksi:a}),headers:{Prefer:'return=minimal'}});toast('Perintah '+a+' terkirim');muat()}catch(e){toast('Gagal kirim: '+e.message)}}
+function num(el,to){const f=sh[el.id]||0;sh[el.id]=to;const t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/500);el.textContent=Math.round(f+(to-f)*p);if(p<1)requestAnimationFrame(s)})(t0)}
+function donut(n,t){const R=48,Cc=2*Math.PI*R;let acc=0,h='<circle cx="70" cy="70" r="48" fill="none" stroke="#ffffff10" stroke-width="16"/>';
+ ['merah','biru','lain'].forEach(w=>{const l=t?n[w]/t*Cc:0;h+='<circle cx="70" cy="70" r="48" fill="none" stroke="'+C[w]+'" stroke-width="16" stroke-dasharray="'+l+' '+(Cc-l)+'" stroke-dashoffset="'+(-acc)+'" style="transition:.6s"/>';acc+=l});$('dn').innerHTML=h;$('dt').textContent=t}
+function chart(log){const now=Date.now(),B=15,m={merah:Array(B).fill(0),biru:Array(B).fill(0),lain:Array(B).fill(0)};
+ log.forEach(l=>{const a=Math.floor((now-new Date(l.dibuat_pada))/60000);if(a>=0&&a<B)m[l.warna][B-1-a]++});
+ const mx=Math.max(3,...Object.values(m).flat());let h='';
+ for(let i=0;i<=3;i++){const y=10+i*30;h+='<line x1="24" x2="316" y1="'+y+'" y2="'+y+'" stroke="#ffffff12"/><text x="0" y="'+(y+3)+'">'+Math.round(mx*(1-i/3))+'</text>'}
+ ['merah','biru','lain'].forEach(w=>{const p=m[w].map((v,i)=>(24+i*292/(B-1)).toFixed(1)+','+(100-v/mx*90).toFixed(1));
+  h+='<polyline points="'+p.join(' ')+'" fill="none" stroke="'+C[w]+'" stroke-width="2.5" stroke-linejoin="round"/>'});
+ if(!log.length)h+='<text x="170" y="60" text-anchor="middle">Belum ada data</text>';
+ h+='<text x="24" y="124">15 mnt lalu</text><text x="290" y="124">kini</text>';$('ch').innerHTML=h}
+async function muat(){
+ try{const d=await ambil(),n={merah:0,biru:0,lain:0};$('net').style.display='none';
+  if(d.hit)d.hit.forEach(h=>n[h.warna]=h.jumlah);else d.log.forEach(l=>n[l.warna]++);const t=n.merah+n.biru+n.lain;
+  num($('nr'),n.merah);num($('nb'),n.biru);num($('nl'),n.lain);num($('nt'),t);donut(n,t);chart(d.log);
+  const on=Date.now()-new Date(d.st.last_seen)<15000;
+  $('pill').className='pill'+(on?' on':'');$('pt').textContent=on?(d.st.conveyor_jalan?'Alat online · conveyor jalan':'Alat online · berhenti'):'Alat offline';
+  $('belt').className='belt'+(on&&d.st.conveyor_jalan?' run':'');
+  const ago=Math.round((Date.now()-new Date(d.st.last_seen))/1000),rec=d.log.slice(0,10),ln=rec.filter(l=>l.warna==='lain').length,la=d.log.length?(Date.now()-new Date(d.log[0].dibuat_pada))/1000:null;
+  let msg,col='var(--ok)';
+  if(!on){msg='Aku tidak terdengar sejak '+ago+' detik lalu. Cek WiFi atau daya PSU.';col='var(--bad)'}
+  else if(!d.st.conveyor_jalan){msg='Aku siap bekerja. Tekan Start kalau mau mulai.';col='var(--l)'}
+  else if(rec.length>=5&&ln/rec.length>=.3){msg='Banyak benda tidak kukenali. Cek terowongan: ada cahaya bocor atau sensor kotor?';col='#fbbf24'}
+  else if(la===null||la>60){msg='Belum ada benda lewat. Masukkan benda ke belt ya.';col='#fbbf24'}
+  else msg='Semua lancar! Benda terakhir yang kusortir berwarna '+d.log[0].warna+'.';
+  $('say').innerHTML='<span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:'+col+';box-shadow:0 0 10px '+col+'"></span>'+msg;
+  $('age').textContent='Data alat terakhir '+ago+' detik lalu'+(on?'':' (usang)');
+  const mx=d.log.length?Math.max(...d.log.map(l=>l.id)):0;
+  if(lastId!==null)d.log.filter(l=>l.id>lastId).reverse().forEach(l=>{const e=document.createElement('div');e.className='it';e.style.setProperty('--c',C[l.warna]);$('belt').appendChild(e);setTimeout(()=>e.remove(),5600)});
+  lastId=Math.max(lastId||0,mx);
+  $('log').innerHTML='<tr><th>Waktu</th><th>Warna</th><th>R</th><th>G</th><th>B</th></tr>'+(d.log.length?d.log.slice(0,8).map(l=>'<tr><td>'+wkt(l.dibuat_pada)+'</td><td><span class="tg" style="--c:'+C[l.warna]+'">'+l.warna+'</span></td><td>'+l.r+'</td><td>'+l.g+'</td><td>'+l.b+'</td></tr>').join(''):'<tr><td colspan=5>Belum ada data. Tekan Start.</td></tr>');
+  $('per').innerHTML='<tr><th>Waktu</th><th>Aksi</th><th>Status</th></tr>'+(d.per.length?d.per.map(p=>'<tr><td>'+wkt(p.dibuat_pada)+'</td><td>'+p.aksi+'</td><td>'+(p.status==='selesai'?'selesai':'menunggu alat...')+'</td></tr>').join(''):'<tr><td colspan=3>Belum ada perintah.</td></tr>');
+ }catch(e){$('net').style.display='block';$('net').textContent='Koneksi ke Supabase gagal ('+e.message+'). Cek internet, URL, key, dan RLS. Data yang tampil bisa usang.';toast('Gagal memuat data')}}
+$('mode').innerHTML=demo?'Mode <b>simulasi</b>: data dibuat di browser. Tekan Start untuk mengaktifkan deteksi otomatis. Letakkan benda tepat di bawah sensor warna.':'Terhubung ke <b>'+cfg.url+'</b>';
+if(demo)setInterval(()=>{if(!sim.jalan)return;const w=['merah','biru','merah','biru','lain'][Math.floor(Math.random()*5)];
+ sim.all.unshift({id:sim.id++,dibuat_pada:Date.now(),warna:w,r:w==='merah'?900:300,g:350,b:w==='biru'?900:300})},3000);
+muat();setInterval(muat,2000);
+</script></body></html>
